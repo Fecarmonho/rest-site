@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REST Manutenção em Sorocaba | Hidráulica, Elétrica e Ar-condicionado</title>
+<meta name="description" content="Manutenção residencial e comercial em Sorocaba: hidráulica, elétrica, reparos em geral e instalação de ar-condicionado. Fale com o Claudio Murilo pelo WhatsApp (15) 99714-8558.">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="REST Manutenção | Chamou, resolveu!">
+<meta property="og:description" content="Hidráulica, elétrica, reparos e ar-condicionado em Sorocaba. Orçamento pelo WhatsApp com o Claudio Murilo.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "REST Manutenção Residencial e Comercial",
+  "slogan": "Chamou, resolveu!",
+  "image": "assets/og.jpg",
+  "telephone": "+55 15 99714-8558",
+  "founder": { "@type": "Person", "name": "Claudio Murilo" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Sorocaba", "addressRegion": "SP", "addressCountry": "BR" },
+  "areaServed": { "@type": "City", "name": "Sorocaba" },
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hidráulica" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Elétrica" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Reparos em geral" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Instalação e manutenção de ar-condicionado" } }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#070d1a; --bg-2:#0b1528; --card:#0f1b33; --border:rgba(255,255,255,.08);
+  --text:#eef2f8; --muted:#9aa7bd; --accent:#ff7a00; --accent-2:#ff9a3d; --wa:#25d366;
+  --radius:16px; --container:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.container{max-width:var(--container);margin-inline:auto;padding-inline:24px}
+@media(min-width:768px){.container{padding-inline:48px}}
+.text-accent{color:var(--accent)}
+.eyebrow{display:inline-block;font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+h1,h2{font-family:"Bricolage Grotesque",Manrope,sans-serif;letter-spacing:-.025em}
+h2{font-size:clamp(2rem,3.4vw + .5rem,3rem);font-weight:800;line-height:1.05;margin:0 0 16px}
+h2 em{font-style:normal;color:var(--accent)}
+.section{padding:96px 0}
+.section__head{max-width:720px;margin-bottom:48px}
+.section__head p{color:var(--muted)}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+.btn--wa{background:var(--wa);color:#04210f}
+.btn--wa:hover{background:#2fe377}
+.btn--accent{background:var(--accent);color:#1a0d00}
+.btn--accent:hover{background:var(--accent-2)}
+.btn--ghost{border:1.5px solid rgba(255,255,255,.2);color:var(--text)}
+.btn--ghost:hover{border-color:var(--accent)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:rgba(7,13,26,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.header__inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.125rem;letter-spacing:.02em}
+.brand img{width:44px;height:44px}
+.brand small{display:block;font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.nav{display:none;gap:32px;font-weight:600;color:var(--muted)}
+.nav a:hover{color:var(--text)}
+@media(min-width:960px){.nav{display:flex}}
+.header .btn{min-height:44px;padding:8px 20px;font-size:.9375rem}
+@media(max-width:480px){.header .btn span{display:none}.header .btn{padding:8px 12px}}
+
+/* Hero */
+/* fundo de planta baixa: grade de papel milimetrado que some nas bordas */
+.hero{position:relative;overflow:hidden;background-color:#08111f;
+  background-image:linear-gradient(rgba(120,160,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,230,.07) 1px,transparent 1px),linear-gradient(rgba(120,160,230,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,230,.035) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px;background-position:center top}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#08111f 0%,rgba(8,17,31,.6) 35%,transparent 60%),linear-gradient(0deg,var(--bg-2),transparent 25%)}
+.hero__inner{position:relative;z-index:1;display:grid;gap:24px;padding-block:48px 64px;align-items:center}
+@media(min-width:900px){.hero__inner{grid-template-columns:.9fr 1.1fr;gap:32px;padding-block:56px 80px}}
+.hero__kicker{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--muted);font-size:.9375rem}
+.hero__kicker::before{content:"";width:32px;height:2px;background:var(--accent)}
+.hero h1{font-size:clamp(3.25rem,6vw + 1rem,6rem);font-weight:800;line-height:.92;margin:20px 0 24px}
+.hero__desc{max-width:44ch;font-size:1.125rem;color:var(--muted);margin-bottom:32px}
+.hero__desc strong{color:var(--text)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:16px}
+@media(max-width:480px){.hero__cta .btn{width:100%}}
+
+/* Casa 3D */
+.casa3d{position:relative;display:grid}
+.casa3d__stage{position:relative;height:min(84vw,440px)}
+@media(min-width:900px){.casa3d__stage{height:620px;margin-right:-48px}}
+.casa3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity .8s ease}
+.casa3d.is-ready canvas{opacity:1}
+.casa3d__fallback{position:absolute;inset:0;margin:auto;width:100%;max-width:560px;aspect-ratio:3/2;object-fit:contain;transition:opacity .6s ease}
+.casa3d.is-ready .casa3d__fallback{opacity:0;pointer-events:none}
+.casa3d__pins{position:absolute;inset:0;pointer-events:none}
+.pin3d{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(8,17,31,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--text);font:700 .8125rem/1 Manrope,sans-serif;cursor:pointer;white-space:nowrap;transition:opacity .4s ease,background .2s ease,border-color .2s ease;will-change:transform}
+.pin3d svg{width:28px;height:28px;padding:6px;border-radius:50%;background:rgba(255,122,0,.18);color:var(--accent);flex:none}
+.pin3d::after{content:"";position:absolute;left:50%;bottom:-7px;width:2px;height:7px;background:rgba(255,255,255,.35);transform:translateX(-50%)}
+.pin3d.is-active{background:var(--accent);border-color:var(--accent);color:#1a0d00}
+.pin3d.is-active svg{background:rgba(0,0,0,.15);color:#1a0d00}
+.pin3d:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:600px){.pin3d span{display:none}.pin3d{padding:4px}}
+.casa3d__card{position:relative;z-index:2;margin-top:8px;padding:20px 24px;border-radius:var(--radius);background:rgba(11,21,40,.92);border:1px solid var(--border);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media(min-width:900px){.casa3d__card{position:absolute;left:-8px;bottom:16px;width:264px;margin:0;padding:18px 20px}}
+.casa3d__card.is-swap{animation:swap .45s ease}
+@keyframes swap{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+.casa3d__room{font-size:.8125rem;font-weight:600;color:var(--muted)}
+.casa3d__card h3{font-family:"Bricolage Grotesque",Manrope,sans-serif;font-size:1.5rem;font-weight:800;line-height:1.1;margin:2px 0 10px;color:var(--accent)}
+.casa3d__card ul{list-style:none;display:grid;gap:4px;font-size:.9375rem;margin-bottom:16px}
+.casa3d__card li::before{content:"— ";color:var(--muted)}
+.casa3d__card .btn{width:100%;min-height:44px;font-size:.9375rem}
+.casa3d__bar{position:absolute;right:0;top:8px;z-index:2;display:flex;align-items:center;gap:12px}
+.casa3d__hint{font-size:.8125rem;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
+.casa3d__hint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease-in-out infinite}
+.casa3d.is-used .casa3d__hint{display:none}
+@keyframes blink{50%{opacity:.25}}
+.casa3d__reset{border:1px solid rgba(255,255,255,.2);background:rgba(8,17,31,.8);color:var(--text);border-radius:999px;padding:8px 14px;font:700 .8125rem Manrope,sans-serif;cursor:pointer;min-height:36px}
+.casa3d__reset:hover{border-color:var(--accent)}
+.casa3d.is-fallback .casa3d__card,.casa3d.is-fallback .casa3d__bar,.casa3d.is-fallback canvas{display:none}
+
+/* Serviços: carrossel */
+.services{background:var(--bg-2)}
+.grid{display:grid;gap:24px}
+.carousel__track{display:grid;grid-auto-flow:column;grid-auto-columns:85%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px 0 8px}
+.carousel__track::-webkit-scrollbar{display:none}
+@media(min-width:640px){.carousel__track{grid-auto-columns:calc((100% - 24px)/2);gap:24px}}
+@media(min-width:1080px){.carousel__track{grid-auto-columns:calc((100% - 48px)/3)}}
+.slide{scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .2s ease}
+.slide:hover{border-color:rgba(255,122,0,.4)}
+.slide__media{position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background-color:var(--card)}
+.slide__media::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:16px 16px;-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
+.slide__media svg{position:relative;width:96px;height:96px;transition:transform .4s ease}
+.slide:hover .slide__media svg{transform:scale(1.08) rotate(-4deg)}
+@media(min-width:1080px){.slide__media{aspect-ratio:16/10}}
+.slide__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.slide:hover .slide__media img{transform:scale(1.05)}
+.slide__media:has(img)::before{z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(7,13,26,.85));-webkit-mask-image:none;mask-image:none}
+.slide__media img + svg{position:absolute;z-index:2;left:16px;bottom:16px;width:48px;height:48px;padding:11px;border-radius:12px;background:rgba(7,13,26,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12)}
+.slide:hover .slide__media img + svg{transform:none}
+.m-agua{background:radial-gradient(circle at 30% 25%,rgba(64,140,255,.45),transparent 60%),linear-gradient(135deg,#0e2d63,#071226);color:#8fc0ff}
+.m-luz{background:radial-gradient(circle at 30% 25%,rgba(255,200,40,.4),transparent 60%),linear-gradient(135deg,#3b2a06,#120c02);color:#ffd166}
+.m-reparo{background:radial-gradient(circle at 30% 25%,rgba(255,122,0,.45),transparent 60%),linear-gradient(135deg,#4a2203,#140902);color:#ffa552}
+.m-ar{background:radial-gradient(circle at 30% 25%,rgba(60,220,255,.38),transparent 60%),linear-gradient(135deg,#06384a,#041219);color:#7fe3ff}
+.slide__body{display:flex;flex-direction:column;gap:8px;flex:1;padding:24px}
+.slide__tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.slide h3{font-size:1.25rem;font-weight:800;line-height:1.3}
+.slide p{color:var(--muted);font-size:.9375rem}
+.slide__link{margin-top:auto;padding-top:8px;font-weight:700;color:var(--text);display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.slide__link span{color:var(--accent);transition:transform .2s ease}
+.slide__link:hover span{transform:translateX(4px)}
+.carousel__nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:32px}
+.dots{display:flex;flex-wrap:wrap;gap:4px}
+.dot{width:24px;height:24px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dot::before{content:"";width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.22);transition:background .3s ease,transform .3s ease}
+.dot[aria-current="true"]::before{background:var(--accent);transform:scale(1.35)}
+.arrows{display:flex;gap:12px}
+.arrow{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;transition:border-color .2s ease,transform .2s ease}
+.arrow:hover{border-color:var(--accent);transform:translateY(-2px)}
+.arrow:focus-visible,.dot:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.arrow svg{width:20px;height:20px}
+@media(max-width:639px){.carousel__nav{flex-direction:row-reverse;justify-content:flex-end}.dots{gap:0}.dot{width:18px}}
+
+/* Como funciona */
+.steps{counter-reset:step}
+@media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps{gap:0;border-top:1px solid rgba(255,255,255,.14)}
+.step{position:relative;padding:32px 32px 32px 0}
+@media(min-width:768px){.step+.step{padding-left:32px;border-left:1px solid rgba(255,255,255,.14)}}
+@media(max-width:767px){.step+.step{border-top:1px solid rgba(255,255,255,.14)}}
+.step::before{counter-increment:step;content:counter(step);display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:4.5rem;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--accent);margin-bottom:16px}
+.step h3{font-size:1.25rem;font-weight:800;margin-bottom:8px}
+.step p{color:var(--muted)}
+
+/* Sobre */
+.about{background:var(--bg-2)}
+.about__inner{display:grid;gap:48px;align-items:center}
+@media(min-width:900px){.about__inner{grid-template-columns:.8fr 1fr}}
+.about__seal{max-width:360px;margin-inline:auto;width:100%;aspect-ratio:1;filter:drop-shadow(0 16px 48px rgba(255,122,0,.2))}
+.about p{color:var(--muted);margin-bottom:16px;max-width:56ch}
+.about p strong{color:var(--text)}
+.checks{list-style:none;display:grid;gap:12px;margin:24px 0 32px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.checks svg{flex:none;width:24px;height:24px;color:var(--accent)}
+
+/* Área */
+.area__box{display:grid;gap:32px;padding:48px 32px;border-radius:24px;border:1px solid var(--border);background:var(--card)}
+@media(min-width:900px){.area__box{grid-template-columns:1fr auto;align-items:center;padding:64px}}
+.area__box h2{margin-top:0}
+.area__box p{color:var(--muted);max-width:52ch}
+.pin{display:flex;align-items:center;gap:12px;font-size:1.5rem;font-weight:800}
+.pin svg{width:32px;height:32px;color:var(--accent)}
+
+/* FAQ */
+.faq{max-width:800px}
+.faq details{border-bottom:1px solid var(--border)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;font-weight:700;font-size:1.125rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;color:var(--accent);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px}
+.faq details p{color:var(--muted);padding-bottom:24px;max-width:64ch}
+
+/* CTA final */
+.cta{text-align:center;background:var(--accent);color:#140a00}
+.cta h2{font-size:clamp(2.75rem,7vw + .5rem,6rem);line-height:.95;margin-bottom:24px}
+.cta p{color:rgba(20,10,0,.75);font-weight:600;max-width:48ch;margin:0 auto 32px}
+.cta .btn--wa{background:#0b1a33;color:#fff}
+.cta .btn--wa:hover{background:#13254a}
+.cta__phone{display:block;margin-top:24px;font-weight:700;color:rgba(20,10,0,.7)}
+.cta__phone a{color:#140a00;text-decoration:underline;text-underline-offset:3px}
+
+/* Rodapé */
+.footer{border-top:1px solid var(--border);padding:32px 0 112px;font-size:.875rem;color:var(--muted)}
+@media(min-width:768px){.footer{padding-bottom:32px}}
+.footer__inner{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+
+/* WhatsApp flutuante */
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .2s ease}
+.wa-float:hover{transform:scale(1.06)}
+.wa-float svg{width:32px;height:32px}
+
+/* Animação de entrada */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease-out,transform .6s ease-out}
+.reveal.is-visible{opacity:1;transform:none}
+.grid .reveal:nth-child(2){transition-delay:.08s}
+.grid .reveal:nth-child(3){transition-delay:.16s}
+.grid .reveal:nth-child(4){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.card,.wa-float{transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.44-5.03c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.65l6.04-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.36-5.1 11.37-11.36 0-3.04-1.18-5.89-3.33-8.04"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="#topo" class="brand" aria-label="REST Manutenção, início">
+      <img src="assets/selo-rest-480.webp" alt="" width="44" height="44">
+      <span>REST<small>Manutenção · Sorocaba</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn--wa js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg><span>(15) 99714-8558</span>
+    </a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="reveal">
+        <span class="hero__kicker">Manutenção residencial e comercial em Sorocaba</span>
+        <h1>Chamou,<br><span class="text-accent">resolveu!</span></h1>
+        <p class="hero__desc">Hidráulica, elétrica, reparos e ar-condicionado. Você fala direto com o <strong>Claudio Murilo</strong>, que é quem vai até a sua casa resolver.</p>
+        <div class="hero__cta">
+          <a class="btn btn--wa js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp
+          </a>
+          <a class="btn btn--ghost" href="#servicos">Ver serviços</a>
+        </div>
+      </div>
+      <div class="casa3d" aria-label="Casa 3D: escolha um cômodo para ver os serviços">
+        <div class="casa3d__stage">
+          <img class="casa3d__fallback" src="assets/logo-rest-1200.webp" srcset="assets/logo-rest-640.webp 640w, assets/logo-rest-1200.webp 1200w" sizes="(min-width:900px) 600px, 100vw" alt="Logo REST, Manutenção Residencial e Comercial" fetchpriority="high">
+          <canvas aria-hidden="true"></canvas>
+          <div class="casa3d__pins"></div>
+          <div class="casa3d__bar">
+            <span class="casa3d__hint">Toque num cômodo</span>
+            <button class="casa3d__reset" type="button" hidden>Ver a casa toda</button>
+          </div>
+        </div>
+        <div class="casa3d__card" aria-live="polite">
+          <span class="casa3d__room">Banheiro</span>
+          <h3>Hidráulica</h3>
+          <ul><li>Vazamentos e infiltrações</li><li>Chuveiro e resistência</li><li>Vaso, descarga e torneiras</li></ul>
+          <a class="btn btn--wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir orçamento</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services" id="servicos">
+    <div class="container">
+      <div class="section__head reveal">
+        <h2>Um profissional para <em>tudo</em> que dá problema em casa</h2>
+        <p>Do vazamento na pia à instalação do ar-condicionado. Não precisa chamar um profissional diferente para cada coisa.</p>
+      </div>
+      <div class="carousel reveal" aria-roledescription="carrossel" aria-label="Serviços da REST">
+        <div class="carousel__track" tabindex="0">
+          <article class="slide" data-servico="conserto de vazamento">
+            <div class="slide__media m-agua"><img src="assets/servicos/vazamento.webp" alt="Cano de metal vazando água" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-7-13-7-13S5 11 5 15a7 7 0 0 0 7 7Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></div>
+            <div class="slide__body"><span class="slide__tag">Hidráulica</span><h3>Conserto de vazamentos</h3><p>Canos, conexões, sifões e registros pingando ou vazando.</p><a class="slide__link js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">Pedir orçamento <span>→</span></a></div>
+          </article>
+          <article class="slide" data-servico="desentupimento">
+            <div class="slide__media m-agua"><img src="assets/servicos/pia.webp" alt="Encanador consertando o sifão embaixo da pia" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v7"/><path d="M8 9h8"/><path d="M6 9h12v2a6 6 0 0 1-12 0Z"/><path d="M12 17v5"/></svg></div>
+            <div class="slide__body"><span class="slide__tag">Hidráulica</span><h3>Pias, ralos e vasos</h3><p>Troca de torneiras, descargas, sifões e reparo em louças sanitárias.</p><a class="slide__link js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">Pedir orçamento <span>→</span></a></div>
+          </article>
+          <article class="slide" data-servico="chuveiro">
+            <div class="slide__media m-agua"><img src="assets/servicos/chuveiro.webp" alt="Chuveiro ligado com água caindo" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V7a4 4 0 0 1 4-4 4 4 0 0 1 4 4"/><path d="M8 7h8"/><path d="M10 11v1M13 11v1M16 11v1M10 15v1M13 15v1M16 15v1M10 19v1M13 19v1M16 19v1"/></svg></div>
+            <div class="slide__body"><span class="slide__tag">Hidráulica e elétrica</span><h3>Chuveiro</h3><p>Instalação de chuveiro e troca de resistência queimada.</p><a class="slide__link js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">Pedir orçamento <span>→</span></a></div>
+          </article>
+          <article class="slide" data-servico="tomadas e interruptores">
+            <div class="slide__media m-luz"><img src="assets/servicos/tomada.webp" alt="Eletricista instalando uma tomada com chave de fenda" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 9v3M15 9v3"/><path d="M10 16h4"/></svg></div>
+            <div class="slide__body"><span class="slide__tag">Elétrica</span><h3>Tomadas e interruptores</h3><p>Instalação, troca e novos pontos de tomada pela casa.</p><a class="slide__link js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">Pedir orçamento <span>→</span></a></div>
+          </article>
+          <article class="slide" data-servico="quadro de disjuntores">
+            <div class="slide__media m-luz"><img src="assets/servicos/disjuntor.webp" alt="Quadro de disjuntores aberto" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></div>
+            <div class="slide__body"><span class="slide__tag">Elétrica</span><h3>Disjuntores e quadro</h3><p>Disjuntor desarmando, troca de disjuntores e organização do quadro.</p><a class="slide__link js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">Pedir orçamento <span>→</span></a></div>
+          </article>
+          <article class="slide" data-servico="instalação de luminárias">
+            <div class="slide__media m-luz"><img src="assets/servicos/luminaria.webp" alt="Luminárias pendentes acesas" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg></div>
+            <div class="slide__body"><span class="slide__tag">Elétrica</span><h3>Luminárias e ventiladores</h3><p>Instalação de lustres, spots, plafons e ventiladores de teto.</p><a class="slide__link js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">Pedir orçamento <span>→</span></a></div>
+          </article>
+          <article class="slide" data-servico="instalação de ar-condicionado">
+            <div class="slide__media m-ar"><img src="assets/servicos/ar-instalacao.webp" alt="Ar-condicionado split instalado na parede" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="8" rx="2"/><path d="M6 9h12M7 16v2M12 16v4M17 16v2"/></svg></div>
+            <div class="slide__body"><span class="slide__tag">Ar-condicionado</span><h3>Instalação de ar-condicionado</h3><p>Instalação de aparelhos split em casas, apartamentos e comércios.</p><a class="slide__link js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">Pedir orçamento <span>→</span></a></div>
+          </article>
+          <article class="slide" data-servico="limpeza e manutenção de ar-condicionado">
+            <div class="slide__media m-ar"><img src="assets/servicos/ar-limpeza.webp" alt="Ar-condicionado split aberto para manutenção" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></svg></div>
+            <div class="slide__body"><span class="slide__tag">Ar-condicionado</span><h3>Limpeza e manutenção</h3><p>Limpeza de filtros e manutenção para o aparelho gelar melhor.</p><a class="slide__link js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">Pedir orçamento <span>→</span></a></div>
+          </article>
+          <article class="slide" data-servico="montagem e instalação">
+            <div class="slide__media m-reparo"><img src="assets/servicos/montagem.webp" alt="Furadeira fazendo furo na parede para fixação" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></div>
+            <div class="slide__body"><span class="slide__tag">Reparos em geral</span><h3>Montagem e fixação</h3><p>Prateleiras, suportes de TV, cortinas, quadros e espelhos.</p><a class="slide__link js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">Pedir orçamento <span>→</span></a></div>
+          </article>
+          <article class="slide" data-servico="portas e fechaduras">
+            <div class="slide__media m-reparo"><img src="assets/servicos/fechadura.webp" alt="Maçaneta e fechadura de porta de madeira" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></div>
+            <div class="slide__body"><span class="slide__tag">Reparos em geral</span><h3>Portas e fechaduras</h3><p>Porta raspando ou sem fechar, troca de fechaduras e dobradiças.</p><a class="slide__link js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">Pedir orçamento <span>→</span></a></div>
+          </article>
+        </div>
+        <div class="carousel__nav">
+          <div class="dots" role="group" aria-label="Escolher serviço"></div>
+          <div class="arrows">
+            <button class="arrow arrow--prev" type="button" aria-label="Serviço anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button class="arrow arrow--next" type="button" aria-label="Próximo serviço"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <div class="section__head reveal">
+        <h2>Do WhatsApp ao <em>serviço pronto</em></h2>
+      </div>
+      <div class="grid steps">
+        <div class="step reveal"><h3>Mande uma mensagem</h3><p>Conte o problema pelo WhatsApp. Se puder, mande uma foto ou vídeo: ajuda a entender o serviço.</p></div>
+        <div class="step reveal"><h3>Receba o orçamento</h3><p>O Claudio avalia, passa o valor e combina com você o melhor dia e horário.</p></div>
+        <div class="step reveal"><h3>Problema resolvido</h3><p>O serviço é feito no local, na sua casa ou no seu comércio. Chamou, resolveu.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="sobre">
+    <div class="container about__inner">
+      <img class="about__seal reveal" src="assets/selo-rest-800.webp" srcset="assets/selo-rest-480.webp 480w, assets/selo-rest-800.webp 800w" sizes="360px" alt="Selo REST: hidráulica, elétrica, reparos em geral, instalação e manutenção" loading="lazy">
+      <div class="reveal">
+        <h2>Quem atende é <em>quem resolve</em></h2>
+        <p>A REST é a empresa de manutenção do <strong>Claudio Murilo</strong>, em Sorocaba. Você fala direto com o profissional que vai fazer o serviço, sem intermediário e sem central de atendimento.</p>
+        <ul class="checks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Atendimento residencial e comercial</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Orçamento combinado antes do serviço</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vários serviços com um único contato</li>
+        </ul>
+        <a class="btn btn--accent js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">Falar com o Claudio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="area">
+    <div class="container">
+      <div class="area__box reveal">
+        <div>
+          <h2>Atendemos Sorocaba</h2>
+          <p>Casas, apartamentos e comércios em Sorocaba. Está em outro bairro ou cidade da região? Mande uma mensagem e confirme se atendemos o seu endereço.</p>
+        </div>
+        <div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sorocaba/SP</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="duvidas">
+    <div class="container">
+      <div class="section__head reveal">
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Como peço um orçamento?</summary><p>Pelo WhatsApp (15) 99714-8558. Explique o que precisa e, se puder, mande fotos do local. Assim o orçamento sai mais rápido e mais preciso.</p></details>
+        <details><summary>Vocês atendem empresas e comércios?</summary><p>Sim. A REST faz manutenção residencial e comercial: lojas, escritórios, consultórios e outros espaços.</p></details>
+        <details><summary>Posso pedir mais de um serviço na mesma visita?</summary><p>Pode. Hidráulica, elétrica, reparos e ar-condicionado podem ser resolvidos no mesmo atendimento. Liste tudo na mensagem para o orçamento incluir todos os serviços.</p></details>
+        <details><summary>Quais regiões vocês atendem?</summary><p>Sorocaba. Para outros bairros ou cidades próximas, mande seu endereço pelo WhatsApp e confirme.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="container reveal">
+      <h2>Chamou, resolveu!</h2>
+      <p>Mande uma mensagem agora e receba o orçamento do seu serviço.</p>
+      <a class="btn btn--wa js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp
+      </a>
+      <span class="cta__phone">ou ligue: <a href="tel:+5515997148558">(15) 99714-8558</a></span>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© <span id="ano">2026</span> REST Manutenção Residencial e Comercial · Sorocaba/SP</span>
+    <span>Claudio Murilo · <a href="tel:+5515997148558">(15) 99714-8558</a></span>
+  </div>
+</footer>
+
+<a class="wa-float js-wa" href="https://wa.me/5515997148558" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<script>
+  // Mensagem pronta no WhatsApp
+  var msg = encodeURIComponent('Olá, Claudio! Vim pelo site da REST e gostaria de um orçamento.');
+  document.querySelectorAll('.js-wa').forEach(function (a) { a.href = 'https://wa.me/5515997148558?text=' + msg; });
+
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // Mensagem específica nos slides do carrossel
+  document.querySelectorAll('.slide[data-servico] .js-wa').forEach(function (a) {
+    var s = a.closest('.slide').dataset.servico;
+    a.href = 'https://wa.me/5515997148558?text=' + encodeURIComponent('Olá, Claudio! Vim pelo site da REST e gostaria de um orçamento de ' + s + '.');
+  });
+
+  // Carrossel de serviços
+  (function () {
+    var root = document.querySelector('.carousel'); if (!root) return;
+    var track = root.querySelector('.carousel__track');
+    var slides = track.children;
+    var dotsBox = root.querySelector('.dots');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var timer = null, paused = false;
+
+    function step() { return slides[1].offsetLeft - slides[0].offsetLeft; }
+    function perView() { return Math.max(1, Math.round(track.clientWidth / step())); }
+    function maxIndex() { return Math.max(0, slides.length - perView()); }
+    function current() { return Math.min(maxIndex(), Math.round(track.scrollLeft / step())); }
+    function go(i) { track.scrollTo({ left: Math.max(0, Math.min(i, maxIndex())) * step(), behavior: reduce ? 'auto' : 'smooth' }); }
+
+    function buildDots() {
+      dotsBox.innerHTML = '';
+      for (var i = 0; i <= maxIndex(); i++) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'dot';
+        b.setAttribute('aria-label', 'Ir para o serviço ' + (i + 1));
+        b.addEventListener('click', (function (n) { return function () { go(n); stopAuto(); }; })(i));
+        dotsBox.appendChild(b);
+      }
+      sync();
+    }
+    function sync() {
+      var c = current();
+      Array.prototype.forEach.call(dotsBox.children, function (d, i) { d.setAttribute('aria-current', i === c ? 'true' : 'false'); });
+    }
+
+    root.querySelector('.arrow--prev').addEventListener('click', function () { var c = current(); go(c === 0 ? maxIndex() : c - 1); stopAuto(); });
+    root.querySelector('.arrow--next').addEventListener('click', function () { var c = current(); go(c >= maxIndex() ? 0 : c + 1); stopAuto(); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); stopAuto(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); stopAuto(); }
+    });
+
+    var raf; track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(buildDots, 150); });
+
+    // Passa sozinho a cada 4,5s; para quando a pessoa interage
+    function startAuto() { if (reduce || timer) return; timer = setInterval(function () { if (!paused) { var c = current(); go(c >= maxIndex() ? 0 : c + 1); } }, 4500); }
+    function stopAuto() { clearInterval(timer); timer = null; }
+    root.addEventListener('mouseenter', function () { paused = true; });
+    root.addEventListener('mouseleave', function () { paused = false; });
+    root.addEventListener('focusin', function () { paused = true; });
+    root.addEventListener('focusout', function () { paused = false; });
+    track.addEventListener('touchstart', stopAuto, { passive: true });
+
+    buildDots();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { en[0].isIntersecting ? startAuto() : stopAuto(); }, { threshold: 0.4 }).observe(root);
+    } else { startAuto(); }
+  })();
+
+  // Sem WebGL / sem internet para o Three.js: fica o logo
+  setTimeout(function () { var c = document.querySelector('.casa3d'); if (c && !c.classList.contains('is-ready')) c.classList.add('is-fallback'); }, 6000);
+
+  // Entrada suave ao rolar
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+</script>
+<script type="module" src="assets/casa3d.js?v=3"></script>
+</body>
+</html>
