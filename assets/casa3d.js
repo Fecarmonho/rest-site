@@ -8,24 +8,24 @@ const WA = 'https://wa.me/5515997148558?text=';
 
 const ROOMS = [
   { id: 'banheiro', nome: 'Banheiro', cat: 'Hidráulica', servico: 'hidráulica',
-    itens: ['Vazamentos e infiltrações', 'Chuveiro e resistência', 'Vaso, descarga e torneiras'],
-    center: [-2, -1.5], pin: [-2.2, 2.7, -1.6] },
-  { id: 'quarto', nome: 'Quarto', cat: 'Ar-condicionado', servico: 'ar-condicionado',
-    itens: ['Instalação de split', 'Limpeza e manutenção', 'Residências e comércios'],
-    center: [2, -1.5], pin: [2.3, 3.0, -2.6] },
+    itens: ['Vazamentos e chuveiro', "Limpeza de caixa d'água", 'Vaso, descarga e torneiras'],
+    center: [-2, -1.5], pin: [-1.5, 2.35, -1.9] },
+  { id: 'quarto', nome: 'Quarto', cat: 'Pintura e drywall', servico: 'pintura e drywall',
+    itens: ['Pintura de paredes e tetos', 'Drywall, sancas e forros', 'Paredes internas e externas'],
+    center: [2, -1.5], pin: [2.2, 2.95, -2.6] },
   { id: 'sala', nome: 'Sala', cat: 'Elétrica', servico: 'elétrica',
     itens: ['Tomadas e interruptores', 'Luminárias e ventiladores', 'Disjuntores e quadro'],
     center: [2, 1.5], pin: [2.4, 1.5, 1.7] },
-  { id: 'cozinha', nome: 'Cozinha', cat: 'Reparos em geral', servico: 'reparos em geral',
-    itens: ['Armários e prateleiras', 'Portas e fechaduras', 'Montagem e fixação'],
+  { id: 'cozinha', nome: 'Cozinha', cat: 'Reparos e alvenaria', servico: 'reparos e alvenaria',
+    itens: ['Alvenaria e reboco', 'Calhas e rufos', 'Portas, fechaduras e montagem'],
     center: [-2, 1.5], pin: [-2.6, 2.6, 1.6] },
 ];
 
 const ICONS = {
   banheiro: '<path d="M12 22a7 7 0 0 0 7-7c0-4-7-13-7-13S5 11 5 15a7 7 0 0 0 7 7Z"/>',
-  quarto: '<rect x="2" y="4" width="20" height="8" rx="2"/><path d="M6 9h12M7 16v2M12 16v4M17 16v2"/>',
+  quarto: '<rect x="3" y="3" width="14" height="6" rx="2"/><path d="M17 6h3v6h-8v3"/><rect x="10" y="15" width="4" height="7" rx="1"/>',
   sala: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>',
-  cozinha: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/>',
+  cozinha: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 15h18M9 4v5M15 9v6M9 15v5"/>',
 };
 
 const COR = {
@@ -196,28 +196,51 @@ function init() {
   const water = new THREE.Points(waterGeo, new THREE.PointsMaterial({ color: 0xaee0ff, size: 0.035, transparent: true, opacity: 0.85, depthWrite: false }));
   house.add(water);
 
-  // ---------- quarto (ar-condicionado) ----------
+  // ---------- quarto (pintura e drywall) ----------
   box(1.7, 0.3, 2.0, 1.9, 0.04, -1.9, COR.woodDark, 'quarto');
   box(1.6, 0.2, 1.9, 1.9, 0.34, -1.88, COR.white, 'quarto');
   box(1.7, 0.75, 0.1, 1.9, 0.04, -2.88, COR.navy, 'quarto');
   box(0.6, 0.12, 0.35, 1.5, 0.54, -2.6, 0xdfe7f2, 'quarto');
   box(0.6, 0.12, 0.35, 2.3, 0.54, -2.6, 0xdfe7f2, 'quarto');
   box(1.3, 0.06, 1.2, 1.9, 0.54, -1.4, mat(COR.orange, { roughness: 0.9 }), 'quarto');
-  box(0.45, 0.45, 0.4, 0.55, 0.04, -2.7, COR.woodDark, 'quarto');
-  // split
-  box(1.05, 0.32, 0.24, 1.9, 1.95, -3 + T + 0.12, COR.white, 'quarto');
-  box(0.95, 0.03, 0.02, 1.9, 2.0, -3 + T + 0.25, COR.steel, 'quarto');
-  const ledM = mat(0x7fe3ff, { emissive: new THREE.Color(0x3fd0ff), emissiveIntensity: 2 });
-  box(0.06, 0.03, 0.01, 2.3, 2.14, -3 + T + 0.245, ledM, 'quarto');
-  // vento frio
-  const airMat = new THREE.MeshBasicMaterial({ color: 0x8fe6ff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
-  const airs = [0, 1, 2].map((i) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.035), airMat.clone());
-    m.rotation.x = -Math.PI / 2.6;
-    m.userData.phase = i / 3;
-    house.add(m);
-    return m;
+  // sanca de gesso no alto da parede, com fita de LED
+  const WZ = -3 + T;
+  box(3.8, 0.14, 0.42, 2.0, 2.3, WZ + 0.21, COR.white, 'quarto');
+  box(3.7, 0.02, 0.03, 2.0, 2.28, WZ + 0.4, mat(0xffe2a8, { emissive: new THREE.Color(0xffc56b), emissiveIntensity: 1.4 }), 'quarto');
+  // parede sendo pintada: faixa já pintada + rolo trabalhando
+  box(0.85, 2.2, 0.01, 0.58, 0.05, WZ + 0.006, mat(0xf2a65a, { roughness: 0.9 }), 'quarto');
+  const roller = new THREE.Group();
+  const rolo = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.34, 16), mat(0xe8873a, { roughness: 1 }));
+  rolo.rotation.z = Math.PI / 2;
+  roller.add(rolo);
+  const cabo = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.5, 0.02), mat(COR.steel));
+  cabo.position.set(0, -0.28, 0.06);
+  cabo.rotation.x = 0.25;
+  roller.add(cabo);
+  roller.position.set(1.12, 1.2, WZ + 0.08);
+  roller.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.userData.room = 'quarto'; roomMeshes.quarto.push(o); } });
+  house.add(roller);
+  // lata de tinta e escada
+  cyl(0.14, 0.22, 0.45, 0.04, -2.35, COR.white, 'quarto');
+  cyl(0.14, 0.02, 0.45, 0.26, -2.35, mat(0xf2a65a), 'quarto');
+  [[-0.2, 0.22], [0.2, 0.22], [-0.2, -0.22], [0.2, -0.22]].forEach(([dx, tz]) => {
+    const leg = add(beam([0.9 + dx, 0.04, -1.55 + tz * 1.6], [0.9 + dx, 1.45, -1.55], 0.04, mat(COR.steel)), 'quarto');
+    leg.receiveShadow = true;
   });
+  [0.45, 0.85, 1.2].forEach((y) => box(0.44, 0.03, 0.16, 0.9, y, -1.55 + 0.35 * (1 - y / 1.45) + 0.02, COR.steel, 'quarto'));
+
+  // ---------- caixa d'água em cima do banheiro ----------
+  box(1.25, 0.08, 1.25, -3.38, H, -2.37, COR.cut, 'banheiro');
+  const tankM = mat(0x2f6db5, { roughness: 0.55 });
+  const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.52, 0.62, 28), tankM);
+  tank.position.set(-3.38, H + 0.08 + 0.31, -2.37);
+  add(tank, 'banheiro');
+  cyl(0.47, 0.07, -3.38, H + 0.7, -2.37, mat(0x1f5fb0, { roughness: 0.6 }), 'banheiro', 28);
+
+  // ---------- calha e rufo no alto da parede do fundo ----------
+  box(8.2, 0.1, 0.2, 0, H - 0.02, -3.1, mat(COR.steel, { metalness: 0.6, roughness: 0.35 }));
+  box(T + 0.06, 0.05, 6.1, -4 + T / 2, H, 0, mat(COR.steel, { metalness: 0.6, roughness: 0.35 }));
+  cyl(0.05, H, 3.95, 0, -3.1, mat(COR.steel, { metalness: 0.6, roughness: 0.35 }));
 
   // ---------- sala (elétrica) ----------
   box(2.6, 0.02, 1.7, 2.2, 0.04, 1.6, mat(0x2a3f6b, { roughness: 0.95 }), 'sala');
@@ -451,12 +474,8 @@ function init() {
       }
       waterGeo.attributes.position.needsUpdate = true;
     }
-    // vento do ar
-    airs.forEach((a) => {
-      const p = (t * 0.6 + a.userData.phase) % 1;
-      a.position.set(1.9, 1.88 - p * 0.9, -3 + T + 0.3 + p * 0.9);
-      a.material.opacity = Math.sin(p * Math.PI) * 0.55;
-    });
+    // rolo pintando a parede
+    if (!reduce) roller.position.y = 1.2 + Math.sin(t * 1.4) * 0.6;
     lampLight.intensity = 4 + Math.sin(t * 2.3) * 0.15;
 
     renderer.render(scene, camera);
